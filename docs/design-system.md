@@ -38,8 +38,8 @@ Tokens live in `src/styles/base.css` (`:root`).
 | Reduced motion | Static compositions per chapter, no twinkle, flow or intro; charts update instantly | `prefers-reduced-motion` or `?reduced` |
 
 ## Phase-2 additions
-- **Status badges** (`statusBadge()`): one pill style per validation status. Lavender for synthetic, dashed haze for illustrative and placeholder, brass for unverified project records. Glacier for reconciled and green for approved are reserved; nothing uses them yet.
-- **Page grammar:** breadcrumb, then "0N of 06" (the pages are a real sequence, so they are numbered), display title and standfirst. Sections use a 4/8 split: title and note on the left, content on the right. Every page ends with a large "Next" link and the shared footer.
+- **Status badges** (`statusBadge()`): one pill style per validation status. Lavender for synthetic, dashed haze for illustrative and placeholder, brass for unverified project records. Glacier marks reconciled data. Green marks completed deliverables; no finding is marked approved, because team approval is still pending.
+- **Page grammar:** breadcrumb, then "0N of 08" (the pages are a real sequence, so they are numbered), display title and standfirst. Sections use a 4/8 split: title and note on the left, content on the right. Every page ends with a large "Next" link and the shared footer.
 - **Sky per page:** the homepage owns the instrument at full strength. Overview and directions keep it at 55%, Team at 36%, and the long-reading pages (Insights, Engineering) at 26% and desaturated, so it never crosses body text at full strength. Each route has its own camera angle (`ROUTE_RIGS`).
 - **Territory labels:** only in chapter I. They are placed largest-first, and a label that would collide, or fall over the copy column, is skipped for that frame.
 - **Layer focus** (`Rig.focus`): in the strata state the raw layers dim and the top lattice brightens, so "order at the top" is visible rather than asserted.
