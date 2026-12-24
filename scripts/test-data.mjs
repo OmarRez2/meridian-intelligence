@@ -254,7 +254,7 @@ const HEADCOUNT = [
 ];
 test('the headcount guard recognises counted teams and leaves other numbers alone', () => {
   const caught = (s) => HEADCOUNT.some((r) => r.test(s));
-  for (const s of ['six people', 'Six graduates', 'six-member team', 'six data professionals', 'five workstream leads', 'ستة أشخاص', 'ستة خريجين', 'ستة من محترفي البيانات', 'الأعضاء الستة', 'أعضاء الفريق الستة', 'قادة مسارات العمل الخمسة']) assert.ok(caught(s), s);
+  for (const s of ['nine people', 'Nine graduates', 'nine-member team', 'nine data professionals', 'nine workstream leads', 'تسعة أشخاص', 'تسعة خريجين', 'تسعة من محترفي البيانات', 'الأعضاء التسعة', 'أعضاء الفريق التسعة', 'قادة مسارات العمل التسعة']) assert.ok(caught(s), s);
   for (const s of ['six analytical domains', 'six fact tables', 'five customer segments', '663 customers', 'One team, one instrument', 'ستة مجالات', 'ستة جداول حقائق', 'جداول المصدر الستة عشر', 'فريق واحد']) assert.ok(!caught(s), s);
 });
 test('public text never states how many people are on the team', () => {
