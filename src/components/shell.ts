@@ -1,5 +1,6 @@
-import { SITE } from '../content/site';
+import { PROJECT_REPO, SITE } from '../content/site';
 import type { Bi, ValidationStatus } from '../data/types';
+import { esc } from '../lib/format';
 import { L, tr, statusLabel } from '../i18n';
 
 /** The site is read as one sequence of chapters; the order drives headers, "next" links and the nav. */
@@ -52,6 +53,19 @@ export function statusBadge(status: ValidationStatus | 'placeholder' | 'pending'
   return `<span class="status status-${status}">${label ?? text[status] ?? statusLabel(status as ValidationStatus)}</span>`;
 }
 
+/** A deliverable's name, linked to the published file when there is one. */
+export function resourceLabel(r: { label: Bi; href?: string }) {
+  if (!r.href) return tr(r.label);
+  return `<a class="text-link" href="${esc(r.href)}" target="_blank" rel="noopener noreferrer">${tr(r.label)}<span class="sr-only"> ${L('(opens in a new tab)', '(يُفتح في علامة تبويب جديدة)')}</span></a>`;
+}
+
+/** Where this website sits: the team's Power BI project, this site's own source, and its author. */
+const FOOTER_LINKS: { label: Bi; href: string }[] = [
+  { label: { en: 'Power BI report, SQL and Python', ar: 'تقرير Power BI وSQL وPython' }, href: PROJECT_REPO },
+  { label: { en: 'Source code of this website', ar: 'الشيفرة المصدرية لهذا الموقع' }, href: 'https://github.com/OmarRez2/meridian-intelligence' },
+  { label: { en: 'Built by Omar Rezk', ar: 'بناه عمر رزق' }, href: 'https://omarrez2.github.io/' },
+];
+
 export function siteFooter() {
   return `
   <footer class="site-foot">
@@ -61,6 +75,7 @@ export function siteFooter() {
     </div>
     <nav class="sf-nav" aria-label="${L('Footer', 'روابط التذييل')}">
       <ul>${SEQUENCE.map((s) => `<li><a href="${s.href}">${tr(s.label)}</a></li>`).join('')}<li><a href="#/present">${L('Presentation mode', 'وضع العرض التقديمي')}</a></li><li><a href="#/directions">${L('Design directions', 'الاتجاهات التصميمية')}</a></li></ul>
+      <ul class="sf-links">${FOOTER_LINKS.map((l) => `<li>${resourceLabel(l)}</li>`).join('')}</ul>
     </nav>
     <div class="sf-notice">
       <p><span class="status status-reconciled">${statusLabel('reconciled')}</span></p>

@@ -1,13 +1,13 @@
 import '../styles/team.css';
 import type { Page } from '../lib/router';
-import { pageHeader, nextChapter, siteFooter, statusBadge } from '../components/shell';
+import { pageHeader, nextChapter, resourceLabel, siteFooter, statusBadge } from '../components/shell';
 import { revealOnScroll } from '../components/tabs';
 import { MEMBERS, WORKSTREAMS, TECHNOLOGIES, RESOURCES, type Member } from '../content/site';
 import { esc } from '../lib/format';
 import { L, tr } from '../i18n';
 
 const BASE = import.meta.env.BASE_URL;
-/** Leader at the top of the chart, the five workstreams fanned beneath (viewBox 1000 x 280). */
+/** Leader at the top of the chart, the workstream leads fanned beneath (viewBox 1000 x 280). */
 const LEADER: [number, number] = [500, 56];
 const TEAM_POS: [number, number][] = [[110, 214], [305, 236], [500, 246], [695, 236], [890, 214]];
 
@@ -43,11 +43,11 @@ const page: Page & { cleanup: (() => void)[] } = {
     const team = MEMBERS.filter((m) => !m.leader);
     root.innerHTML = `
     <div class="team-page page-pad">
-      ${pageHeader('team', L('Six people, one instrument.', 'ستة أشخاص، آلة واحدة.'), L('Six data professionals behind the DEPI Graduation Project, each owning one part of the journey from raw source data to a business recommendation.', 'ستة من محترفي البيانات وراء مشروع تخرج DEPI، يتولّى كلٌّ منهم جزءًا من الرحلة، من بيانات المصدر الخام حتى التوصية للأعمال.'))}
+      ${pageHeader('team', L('One team, one instrument.', 'فريق واحد، آلة واحدة.'), L('The people behind our DEPI graduation project, each owning one part of the journey from raw source data to a business recommendation.', 'الفريق وراء مشروع تخرجنا في DEPI، يتولّى كل عضو جزءًا من الرحلة، من بيانات المصدر الخام حتى التوصية للأعمال.'))}
 
       <section class="section" aria-labelledby="tm-chart">
         <h2 class="sr-only" id="tm-chart">${L('Team structure', 'هيكل الفريق')}</h2>
-        <svg class="hierarchy" viewBox="0 0 1000 290" role="img" aria-label="${L(`${leader.name.en}, team leader, at the top; the five workstream leads beneath, each reporting to the team leader.`, `${leader.name.ar}، قائد الفريق، في الأعلى؛ وتحته قادة مسارات العمل الخمسة، ويرفع كلٌّ منهم إلى قائد الفريق.`)}">
+        <svg class="hierarchy" viewBox="0 0 1000 290" role="img" aria-label="${L(`${leader.name.en}, team leader, at the top; the workstream leads beneath, each reporting to the team leader.`, `${leader.name.ar}، قائد الفريق، في الأعلى؛ وتحته قادة مسارات العمل، ويرفع كلٌّ منهم إلى قائد الفريق.`)}">
           ${TEAM_POS.map(([x, y], i) => `<path class="h-line" data-m="${i + 1}" d="M${LEADER[0]} ${LEADER[1] + 22} C ${LEADER[0]} ${(LEADER[1] + y) / 2 + 10}, ${x} ${(LEADER[1] + y) / 2 - 10}, ${x} ${y - 16}"/>`).join('')}
           <g class="h-node h-leader" data-m="0" transform="translate(${LEADER[0]} ${LEADER[1]})"><circle class="halo" r="34"/><circle class="ring" r="20"/><circle class="ring2" r="27"/><circle class="core" r="6"/></g>
           ${TEAM_POS.map(([x, y], i) => `<g class="h-node" data-m="${i + 1}" transform="translate(${x} ${y})"><circle class="halo" r="26"/><circle class="ring" r="14"/><circle class="core" r="4.5"/><text y="40" text-anchor="middle">${esc(tr(team[i].first))}</text></g>`).join('')}
@@ -97,10 +97,10 @@ const page: Page & { cleanup: (() => void)[] } = {
       <section class="section sec-grid" aria-labelledby="tm-res">
         <div class="sec-aside">
           <h2 class="sec-title" id="tm-res">${L('Deliverables', 'المخرجات')}</h2>
-          <p class="sec-note">${L('Files stay in the project repository; links are added once the team decides what to publish.', 'تبقى الملفات في مستودع المشروع، وتُضاف الروابط بعد أن يقرر الفريق ما يُنشر.')}</p>
+          <p class="sec-note">${L('Linked files open on GitHub. The Power BI report is the team’s deliverable; this website is a separate application.', 'تُفتح الملفات المرتبطة على GitHub. تقرير Power BI هو مُخرَج الفريق، وهذا الموقع تطبيق مستقل عنه.')}</p>
         </div>
         <ul class="resources" data-reveal>
-          ${RESOURCES.map((r) => `<li><div><span class="r-kind">${tr(r.kind)}</span><span class="r-label">${tr(r.label)}</span><span class="r-note">${tr(r.note)}</span><span class="r-state">${statusBadge(r.status)}</span></div></li>`).join('')}
+          ${RESOURCES.map((r) => `<li><div><span class="r-kind">${tr(r.kind)}</span><span class="r-label">${resourceLabel(r)}</span><span class="r-note">${tr(r.note)}</span><span class="r-state">${statusBadge(r.status)}</span></div></li>`).join('')}
         </ul>
       </section>
 

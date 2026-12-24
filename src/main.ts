@@ -85,6 +85,7 @@ async function bootSky() {
 const NAV = SEQUENCE.filter((s) => s.id !== 'home');
 let onNavScroll: (() => void) | null = null;
 let onNavKey: ((e: KeyboardEvent) => void) | null = null;
+const motionLabel = () => (motion.paused ? L('Resume motion', 'استئناف الحركة') : L('Pause motion', 'إيقاف الحركة'));
 function renderNav() {
   const el = document.getElementById('site-nav')!;
   const ar = i18n.rtl;
@@ -97,10 +98,10 @@ function renderNav() {
       <ul class="nav-links" id="nav-links">${NAV.map((n) => `<li><a href="${n.href}" data-id="${n.id}">${tr(n.short)}</a></li>`).join('')}</ul>
     </nav>
     <div class="nav-tools">
-      <a class="present-link" href="#/present"><span class="pl-icon" aria-hidden="true"></span><span class="pl-label">${L('Present', 'العرض التقديمي')}</span></a>
+      <a class="present-link" href="#/present" title="${L('Presentation mode', 'العرض التقديمي')}"><span class="pl-icon" aria-hidden="true"></span><span class="pl-label">${L('Present', 'العرض التقديمي')}</span></a>
       <button class="lang-toggle" type="button" lang="${ar ? 'en' : 'ar'}">${ar ? 'English' : 'العربية'}</button>
       <button class="theme-toggle" type="button" aria-pressed="${theme.light}"><span class="tt-icon" aria-hidden="true"></span><span class="sr-only">${L('Light theme', 'المظهر الفاتح')}</span></button>
-      ${reduced ? '' : `<button class="motion-toggle" type="button" aria-pressed="${motion.paused}"><span class="mt-icon" aria-hidden="true"></span><span class="mt-label">${motion.paused ? L('Resume motion', 'استئناف الحركة') : L('Pause motion', 'إيقاف الحركة')}</span></button>`}
+      ${reduced ? '' : `<button class="motion-toggle" type="button" aria-pressed="${motion.paused}" title="${motionLabel()}"><span class="mt-icon" aria-hidden="true"></span><span class="mt-label">${motionLabel()}</span></button>`}
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">${L('Menu', 'القائمة')}</button>
     </div>`;
   const toggle = el.querySelector('.nav-toggle') as HTMLButtonElement;
@@ -126,7 +127,7 @@ function renderNav() {
   mt?.addEventListener('click', () => {
     motion.set(!motion.paused);
     mt.setAttribute('aria-pressed', String(motion.paused));
-    mt.querySelector('.mt-label')!.textContent = motion.paused ? L('Resume motion', 'استئناف الحركة') : L('Pause motion', 'إيقاف الحركة');
+    mt.querySelector('.mt-label')!.textContent = mt.title = motionLabel();
   });
   const tt = el.querySelector<HTMLButtonElement>('.theme-toggle')!;
   tt.addEventListener('click', () => {

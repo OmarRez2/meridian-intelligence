@@ -57,6 +57,8 @@ docs/screenshots/*
 docs/screenshots/release/*
 !docs/screenshots/release/atlas.png
 !docs/screenshots/release/journey.png
+!docs/screenshots/release/observatory.png
+!docs/screenshots/release/simulator.png
 
 # SQL audit documents: kept locally, never published (they name the local SQL Server instance)
 docs/dw-integration-audit.md

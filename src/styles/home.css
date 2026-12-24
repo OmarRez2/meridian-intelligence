@@ -14,7 +14,8 @@
 .hero-title .line { display: block; white-space: nowrap; }
 .hero-title .line-2 { font-style: italic; font-weight: 300; color: var(--brass); padding-inline-start: .06em; }
 .hero-title .w { display: inline-block; white-space: nowrap; }
-.hero-title .l { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+/* each letter rises inside its own mask; the padding keeps descenders and italic overhangs inside it */
+.hero-title .l { display: inline-block; overflow: hidden; vertical-align: top; padding: .05em .2em .32em; margin: -.05em -.2em -.32em; }
 .hero-title .l > span { display: inline-block; }
 .hero-lede { margin: 0 0 2rem; max-width: 33rem; }
 .hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; }

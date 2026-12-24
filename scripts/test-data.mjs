@@ -226,14 +226,37 @@ test('only the adapter imports the synthetic or verified modules', () => {
 test('the synthetic module exposes only the dataset', async () => {
   assert.deepEqual(Object.keys(await import(src('data/synthetic.ts'))), ['syntheticDataset']);
 });
-test('no team number appears anywhere in the prototype', () => {
-  const files = [
+/** Every text a visitor or a reader of this repository can see. */
+const publicText = () => [
     ...walk(join(ROOT, 'src')), ...walk(join(ROOT, 'scripts')), ...walk(join(ROOT, 'docs')).filter((p) => p.endsWith('.md')),
     ...walk(join(ROOT, 'public')).filter((p) => /\.(svg|html|txt|json|webmanifest)$/.test(p)),
     join(ROOT, 'index.html'), join(ROOT, 'README.md'), join(ROOT, 'CLAUDE.md'), join(ROOT, 'package.json'),
   ].filter(existsSync); // CLAUDE.md is local-only (gitignored), so it is absent in CI
+// Skips this file (it lists the phrases) and the dataset, whose product names are Microsoft's.
+const linesWith = (patterns) => publicText().filter((p) => !/test-data\.mjs$|dataset\.json$/.test(p)).flatMap((p) => readFileSync(p, 'utf8').split('\n')
+  .flatMap((line, i) => patterns.map((r) => line.match(r)?.[0]).filter(Boolean).map((hit) => `${relative(ROOT, p)}:${i + 1} ${hit}`)));
+
+test('no team number appears anywhere in the prototype', () => {
   // "team" followed by a number, numeral word or "#n"; built so this file does not match itself
   const pattern = new RegExp(['team', '[\\s_-]*(no\\.?|number|#)?[\\s_-]*', '(\\d+|one|two|three|four|five|six|seven|eight|nine|ten)\\b'].join(''), 'i');
-  const hits = files.filter((p) => pattern.test(readFileSync(p, 'utf8'))).map((p) => relative(ROOT, p));
+  const hits = publicText().filter((p) => pattern.test(readFileSync(p, 'utf8'))).map((p) => relative(ROOT, p));
   assert.deepEqual(hits, []);
+});
+// Members are credited by name and role. Public text never says how many there are, in either language.
+const COUNT = String.raw`[2-9]|1[0-2]|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve`;
+const PERSON = 'members?|people|persons?|graduates?|professionals?|teammates?|colleagues?|analysts?|engineers?|contributors?|collaborators?|workstream leads';
+const COUNT_AR = 'ثلاثة|أربعة|خمسة|ستة|سبعة|ثمانية|تسعة|عشرة|[٣-٩]|[3-9]';
+const PERSON_AR = 'أعضاء|أشخاص|أفراد|خريجين|خريجي|محترفي|محترفين|زملاء|محللين|مهندسين|قادة';
+const HEADCOUNT = [
+  new RegExp(`(?<![\\p{L}\\p{N}])(?:${COUNT})[\\s-]+(?:[\\p{L}-]+[\\s-]+){0,2}(?:${PERSON})(?![\\p{L}])`, 'iu'),
+  new RegExp(`(?<![\\p{L}\\p{N}])(?:${COUNT_AR})\\s+(?:من\\s+)?(?:${PERSON_AR})(?![\\p{L}])`, 'u'),
+  new RegExp(`(?<![\\p{L}])(?:ال)?(?:${PERSON_AR})(?:\\s+[\\p{L}]+){0,2}\\s+ال(?:${COUNT_AR})(?![\\p{L}\\p{N}])`, 'u'),
+];
+test('the headcount guard recognises counted teams and leaves other numbers alone', () => {
+  const caught = (s) => HEADCOUNT.some((r) => r.test(s));
+  for (const s of ['nine people', 'Nine graduates', 'nine-member team', 'nine data professionals', 'nine workstream leads', 'تسعة أشخاص', 'تسعة خريجين', 'تسعة من محترفي البيانات', 'الأعضاء التسعة', 'أعضاء الفريق التسعة', 'قادة مسارات العمل التسعة']) assert.ok(caught(s), s);
+  for (const s of ['six analytical domains', 'six fact tables', 'five customer segments', '663 customers', 'One team, one instrument', 'ستة مجالات', 'ستة جداول حقائق', 'جداول المصدر الستة عشر', 'فريق واحد']) assert.ok(!caught(s), s);
+});
+test('public text never states how many people are on the team', () => {
+  assert.deepEqual(linesWith(HEADCOUNT), []);
 });

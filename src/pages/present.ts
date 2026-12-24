@@ -85,11 +85,11 @@ function slides(result: DataResult, ds: SupplyChainDataset | null, a: Analysis |
           <li><span class="num">48</span>${L('Bronze tables', 'جدولًا برونزيًا')}</li>
           <li><span class="num">31</span>${L('Silver tables, 14 Python cleaners', 'جدولًا فضيًا، 14 مكوّن تنظيف')}</li>
           <li><span class="num">18</span>${L('Gold views', 'عرضًا ذهبيًا')}</li>
-          <li><span class="num">14</span>${L('model tables, 42 DAX measures', 'جدولًا في النموذج، 42 مقياس DAX')}</li>
+          <li><span class="num">71</span>${L('DAX measures on 6 fact tables', 'مقياس DAX على 6 جداول حقائق')}</li>
         </ol>
         <div class="pk-grid pk-tests">
-          ${kpi('22/22', L('KPIs: SQL = DAX', 'مؤشرًا: SQL = DAX'))}
-          ${kpi('81/81', L('visual queries', 'استعلامًا مرئيًا'))}
+          ${kpi('213/213', L('measure checks', 'فحصًا للمقاييس'))}
+          ${kpi('7/7', L('measures match the source files', 'مقاييس تطابق ملفات المصدر'))}
           ${kpi('4/4', L('integrity tests', 'اختبارات سلامة'))}
           ${kpi('12', L('source reconciliations', 'مطابقة مع المصدر'))}
         </div>
@@ -303,7 +303,7 @@ function slides(result: DataResult, ds: SupplyChainDataset | null, a: Analysis |
     {
       id: 'team', kicker: () => L('The team', 'الفريق'), rig: R({ p: 0, dist: 34, elev: 0.75, azim: 0.6, lookY: 4, plateX: 6 }),
       html: () => `
-        <h2 class="display ps-h">${L('Six people, one instrument.', 'ستة أشخاص، آلة واحدة.')}</h2>
+        <h2 class="display ps-h">${L('One team, one instrument.', 'فريق واحد، آلة واحدة.')}</h2>
         <ul class="ps-team">${MEMBERS.map((m) => `<li class="${m.leader ? 'is-lead' : ''}">${m.portrait ? `<img src="${BASE}team/${m.portrait}.webp" alt="" width="96" height="96" loading="lazy">` : `<span class="ps-mono" aria-hidden="true">${esc(tr(m.name).split(/\s+/).slice(0, 2).map((w) => [...w][0]).join(L('', ' ')))}</span>`}<b>${esc(tr(m.name))}</b><span>${m.leader ? `${L('Team leader', 'قائد الفريق')} · ` : ''}${tr(m.role)}</span></li>`).join('')}</ul>`,
     },
     {
@@ -312,7 +312,7 @@ function slides(result: DataResult, ds: SupplyChainDataset | null, a: Analysis |
         <h2 class="display ps-title ps-close">${L('Questions?', 'أسئلتكم؟')}</h2>
         <div class="ps-status">
           <p>${statusBadge('completed')} ${L('Warehouse, model, report and reconciliation built and tested.', 'المستودع والنموذج والتقرير والمطابقة: بُنيت واختُبرت.')}</p>
-          <p>${statusBadge('progress')} ${L('Slicer and drill-through testing; team approval of scope and model.', 'اختبار المقطّعات والتعمق؛ واعتماد الفريق للنطاق والنموذج.')}</p>
+          <p>${statusBadge('progress')} ${L('A recorded test of every navigation button; team approval of scope and model.', 'اختبار مسجَّل لكل زر تنقل؛ واعتماد الفريق للنطاق والنموذج.')}</p>
         </div>
         <p class="ps-meta">WWI Supply Chain Intelligence · ${L('DEPI Graduation Project', 'مشروع تخرج DEPI')}</p>`,
     },
