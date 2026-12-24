@@ -17,7 +17,7 @@ export class Router {
   constructor(
     private routes: Record<string, RouteDef>,
     private root: HTMLElement,
-    private hooks: { before?: Hook; after?: Hook } = {},
+    private hooks: { before?: Hook; after?: Hook; failed?: (to: string) => void } = {},
     private variant: () => string = () => '',
   ) {
     window.addEventListener('hashchange', () => this.resolve());
@@ -38,16 +38,25 @@ export class Router {
     this.busy = true;
     const def = this.routes[path] ?? this.routes['/'];
     const from = this.current?.id ?? null;
-    if (from !== def.id || !this.current || this.current.variant !== variant) {
-      await this.hooks.before?.(from, def.id);
-      this.current?.page.unmount?.();
+    try {
+      if (from !== def.id || !this.current || this.current.variant !== variant) {
+        await this.hooks.before?.(from, def.id);
+        this.current?.page.unmount?.();
+        this.root.innerHTML = '';
+        window.scrollTo(0, 0);
+        const page = await def.load();
+        document.body.dataset.route = def.id;
+        await page.mount(this.root);
+        this.current = { id: def.id, variant, page };
+        await this.hooks.after?.(from, def.id);
+      }
+    } catch (err) {
+      // the connection dropped, or a new deployment replaced this page's file while the site was open
+      console.warn(`The page "${def.id}" did not load`, err);
       this.root.innerHTML = '';
-      window.scrollTo(0, 0);
-      const page = await def.load();
-      document.body.dataset.route = def.id;
-      await page.mount(this.root);
-      this.current = { id: def.id, variant, page };
-      await this.hooks.after?.(from, def.id);
+      document.body.dataset.route = 'failed';
+      this.current = { id: 'failed', variant, page: { mount() {} } }; // so the next link loads normally
+      this.hooks.failed?.(def.id);
     }
     this.busy = false;
     if (this.queued && this.queued !== key) { this.queued = null; this.resolve(); }

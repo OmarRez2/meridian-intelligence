@@ -126,7 +126,7 @@ await page.locator('#lab-stock').scrollIntoViewIfNeeded(); await page.waitForTim
 const excess0 = await page.textContent('[data-excess]');
 await page.focus('#cover-policy');
 for (let k = 0; k < 12; k++) await page.keyboard.press('ArrowRight');
-await page.waitForTimeout(200);
+await page.waitForTimeout(400); // the chart is redrawn 220 ms after the slider stops
 check('Lab: arrow keys on the cover policy recompute the capital beyond it', (await page.getAttribute('#cover-policy', 'aria-valuetext'))?.startsWith('24') && (await page.textContent('[data-excess]')) !== excess0);
 await page.focus('.lab-hist rect.hist-hit[tabindex="0"]');
 await page.keyboard.press('End');

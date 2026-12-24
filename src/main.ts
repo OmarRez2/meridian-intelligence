@@ -204,6 +204,23 @@ const router = new Router(routes, document.getElementById('main')!, {
       await gsap.to(veil, { opacity: 0, duration: 0.5, ease: 'power2.out' });
     }
   },
+  failed(to) {
+    progress.classList.remove('on');
+    transitionFlags.warped = false;
+    gsap.set(veil, { opacity: 0 });
+    markNav(to);
+    const title = L('This page did not load.', 'لم تُحمَّل هذه الصفحة.');
+    document.title = title;
+    const main = document.getElementById('main')!;
+    main.innerHTML = `
+    <div class="page-pad"><div class="wrap">
+      <h1 class="display page-title">${title}</h1>
+      <p class="lede">${L('The connection dropped, or the site was updated while you had it open. Reload to get the current version.', 'انقطع الاتصال، أو جرى تحديث الموقع وهو مفتوح لديك. أعد التحميل للحصول على النسخة الحالية.')}</p>
+      <p><button class="btn btn-primary" type="button">${L('Reload the page', 'إعادة تحميل الصفحة')}</button></p>
+    </div></div>`;
+    main.querySelector('button')!.addEventListener('click', () => location.reload());
+    main.focus({ preventScroll: true });
+  },
 }, () => `${mode}|${i18n.lang}`);
 
 document.querySelector<HTMLAnchorElement>('.skip-link')!.textContent = L('Skip to content', 'انتقل إلى المحتوى');
