@@ -2,10 +2,13 @@ name: Deploy to GitHub Pages
 
 # Builds the site on every push to main and publishes dist/ to the gh-pages branch,
 # which GitHub Pages serves ("Deploy from a branch": gh-pages, root).
+# A pull request is built and tested. Only main is published.
 # Least privilege: install, test and build run read-only; only the publish job can write,
 # and it never runs project code or npm.
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -13,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -23,11 +26,11 @@ jobs:
       VITE_DEPLOY_TARGET: github-pages
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -39,7 +42,7 @@ jobs:
           npm run build
           touch dist/.nojekyll
       - name: Upload site
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: site
           path: dist
@@ -47,13 +50,14 @@ jobs:
           retention-days: 7
 
   publish:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - name: Download site
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: site
           path: site
@@ -62,6 +66,7 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cd site
+          test -s index.html && test -d assets   # never replace the live site with an incomplete download
           git init -q -b gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
