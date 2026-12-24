@@ -334,7 +334,7 @@ const page: Page & { cleanup: (() => void)[] } = {
       tl.to(sky.target, { dist: frames[0].dist, elev: frames[0].elev, azim: frames[0].azim, duration: 3.2, ease: 'expo.out' }, 0)
         .to(proxy, { draw: 1, duration: 2.4, ease: 'power2.inOut', onUpdate: () => { sky.target.draw = proxy.draw; sky.rig.draw = proxy.draw; } }, 0.1)
         .to(proxy, { warp: 0, duration: 2.6, ease: 'power3.out', onUpdate: () => { sky.target.warp = proxy.warp; } }, 0.55)
-        .fromTo(letters, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.028 }, 0.35)
+        .fromTo(letters, { yPercent: 140, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.028 }, 0.35)
         .fromTo(fadeIns, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out', stagger: 0.09, clearProps: 'transform' }, 1.0)
         .add(() => { sections[0].classList.add('is-active'); homeEl.dataset.ch = '0'; }, 0.8);
       // never hold the visitor: any intent to move on completes the intro instantly

@@ -14,11 +14,19 @@
 .mt-icon::after { right: 1px; }
 .motion-toggle[aria-pressed='true'] .mt-icon::before { left: 1px; width: 0; height: 0; background: none; border-style: solid; border-width: 5px 0 5px 9px; border-color: transparent transparent transparent currentColor; border-radius: 0; }
 .motion-toggle[aria-pressed='true'] .mt-icon::after { display: none; }
-@media (max-width: 1120px) { .nav-main { margin-inline-start: 0; } .nav-tools { margin-inline-start: auto; } }
-@media (max-width: 560px) {
-  .mt-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .motion-toggle { padding: .55rem; }
+/* The bar holds a title, the page links and four tools on one line. It gives up space in steps so nothing wraps,
+   touches or leaves the screen: tool labels first, then link spacing, then the long title. */
+.nav-tools { flex: none; }
+.mt-label, .pl-label { white-space: nowrap; }
+@media (max-width: 1500px) {
+  .mt-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .motion-toggle { justify-content: center; width: 36px; min-height: 36px; padding: 0; }
 }
+@media (min-width: 1161px) and (max-width: 1340px) {
+  .nav-links a { padding: .5rem .55rem; font-size: .86rem; }
+  .nav-tools { gap: .4rem; }
+}
+@media (max-width: 1160px) { .nav-main { margin-inline-start: 0; } .nav-tools { margin-inline-start: auto; } }
 
 #route-progress {
   position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 90; pointer-events: none;
@@ -151,8 +159,10 @@ html[data-motion='reduced'] [data-reveal] { opacity: 1; transform: none; }
 .theme-toggle[aria-pressed='true'] .tt-icon::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px dotted currentColor; }
 .pl-icon { width: 11px; height: 9px; border: 1.5px solid currentColor; border-radius: 1px; position: relative; }
 .pl-icon::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 1.5px; height: 4px; background: currentColor; transform: translateX(-50%); }
-@media (max-width: 1280px) { .pl-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .present-link { width: 36px; padding: 0; } }
+@media (max-width: 1420px) { .pl-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .present-link { width: 36px; padding: 0; } }
 @media (max-width: 560px) { .nav-tools { gap: .35rem; } .lang-toggle { padding: .35rem .6rem; } .present-link { display: none; } }
+@media (max-width: 380px) { .brand { gap: .5rem; } .brand-name { font-size: 1.1rem; } .nav-toggle { padding: .45rem .7rem; } }
+@media (max-width: 356px) { .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 
 /* ---------- status marks for delivery state and pending facts ---------- */
 .status-completed { color: var(--good); border-color: rgb(var(--good-rgb) / .45); }
