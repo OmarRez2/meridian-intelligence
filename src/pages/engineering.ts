@@ -16,8 +16,8 @@ const ARCH: ArchNode[] = [
   { id: 'raw', label: B('Raw layer', 'الطبقة الخام'), sub: B('Bronze', 'البرونزية'), col: 2, row: 1, tone: 'haze', role: B('A faithful copy of the source tables, so later steps never need to touch the source again.', 'نسخة أمينة من جداول المصدر، فلا تحتاج المراحل اللاحقة إلى الرجوع إلى المصدر مرة أخرى.') },
   { id: 'clean', label: B('Cleaned layer', 'الطبقة المنظَّفة'), sub: B('Silver', 'الفضية'), col: 3, row: 1, tone: 'chalk', role: B('Types, keys and joins made consistent. Quality rules run here, and failing records are flagged for review.', 'تُوحَّد فيها الأنواع والمفاتيح والروابط. وتُطبَّق هنا قواعد الجودة، وتُعلَّم السجلات المخالفة للمراجعة.') },
   { id: 'gold', label: B('Analytical layer', 'الطبقة التحليلية'), sub: B('Gold views', 'العروض الذهبية'), col: 4, row: 1, tone: 'glacier', role: B('Views shaped for analysis: facts and dimensions ready for the semantic model.', 'عروض مهيّأة للتحليل: حقائق وأبعاد جاهزة للنموذج الدلالي.') },
-  { id: 'model', label: B('Semantic model', 'النموذج الدلالي'), sub: B('Power BI', 'Power BI'), col: 5, row: 1, tone: 'glacier', role: B('Imports the analytical layer and defines relationships and DAX measures once, for every page.', 'يستورد الطبقة التحليلية ويعرّف العلاقات ومقاييس DAX مرة واحدة لكل الصفحات.') },
-  { id: 'report', label: B('Report', 'التقرير'), sub: B('Power BI pages', 'صفحات Power BI'), col: 6, row: 1, tone: 'glacier', role: B('Pages for each domain, with filters and drill-through. Desktop runtime checks are still to be done.', 'صفحة لكل مجال، مع المرشحات والتعمق في التفاصيل. ولا تزال فحوص التشغيل في Power BI Desktop قيد الإنجاز.') },
+  { id: 'model', label: B('Semantic model', 'النموذج الدلالي'), sub: B('Power BI', 'Power BI'), col: 5, row: 1, tone: 'glacier', role: B('Imports 11 Gold views and 3 Silver tables, then defines the relationships and 71 DAX measures once, for every page.', 'يستورد 11 عرضًا ذهبيًا و3 جداول فضية، ثم يعرّف العلاقات و71 مقياس DAX مرة واحدة لكل الصفحات.') },
+  { id: 'report', label: B('Report', 'التقرير'), sub: B('Power BI pages', 'صفحات Power BI'), col: 6, row: 1, tone: 'glacier', role: B('A main page and seven analysis pages with their own filters. All eight rendered in the recorded Power BI Desktop review.', 'صفحة رئيسية وسبع صفحات تحليلية لكل منها مرشحاتها. وعُرضت الصفحات الثماني كلها في المراجعة المسجَّلة داخل Power BI Desktop.') },
   { id: 'csv', label: B('CSV exports', 'مستخرجات CSV'), sub: B('Independent copy', 'نسخة مستقلة'), col: 2, row: 2, tone: 'haze', role: B('Exports of the source tables used by a separate, script-based cleaning process.', 'مستخرجات من جداول المصدر تستخدمها عملية تنظيف منفصلة قائمة على السكربتات.') },
   { id: 'py', label: B('Cleaning cross-check', 'تنظيف للمقارنة'), sub: B('Python and pandas', 'Python وpandas'), col: 3, row: 2, tone: 'chalk', role: B('An independent cleaning of the exports. Its results are compared with the cleaned layer to catch errors in either.', 'تنظيف مستقل للمستخرجات، تُقارن نتائجه بالطبقة المنظَّفة لاكتشاف الأخطاء في أيٍّ منهما.') },
 ];
@@ -112,7 +112,7 @@ const DECISIONS = [
 const CHALLENGES = [
   { t: B('Agreeing on one number', 'الاتفاق على رقم واحد'), d: B('The same measure has to agree in SQL, in the model and in the written documentation before it can be published.', 'يجب أن يتطابق المقياس نفسه في SQL وفي النموذج وفي التوثيق المكتوب قبل نشره.') },
   { t: B('A partial final year', 'سنة أخيرة جزئية'), d: B('The sample ends in May 2016, so year-on-year comparisons must use the same months of each year.', 'تنتهي العيّنة في مايو 2016، لذا يجب أن تقارن المقارنات السنوية الأشهر نفسها من كل سنة.') },
-  { t: B('Runtime checks still to come', 'فحوص التشغيل لم تكتمل بعد'), d: B('Refresh, rendering, navigation and drill-through in Power BI Desktop have not been verified yet.', 'لم يُتحقق بعد من التحديث والعرض والتنقل والتعمق في التفاصيل داخل Power BI Desktop.') },
+  { t: B('Some runtime checks remain', 'بقيت بعض فحوص التشغيل'), d: B('The report was refreshed locally and all eight pages rendered in Power BI Desktop. Not every navigation button has a recorded test, and playback on another computer has not been tested.', 'حُدِّث التقرير محليًا وعُرضت الصفحات الثماني كلها في Power BI Desktop. ولم يُسجَّل اختبار لكل زر تنقل، ولم يُختبر التشغيل على جهاز آخر.') },
 ];
 
 const page: Page & { cleanup: (() => void)[] } = {
@@ -163,7 +163,7 @@ const page: Page & { cleanup: (() => void)[] } = {
       <section class="section" aria-labelledby="en-model">
         <div class="en-head">
           <h2 class="sec-title" id="en-model">${L('Dimensional model', 'النموذج البُعدي')}</h2>
-          <p class="sec-note">${L('A star schema: facts in the centre, the dimensions that describe them around the edge. Point at or focus a table to trace its relationships.', 'مخطط نجمي: الحقائق في الوسط، والأبعاد التي تصفها حولها. أشر إلى جدول أو ركّز عليه لتتبّع علاقاته.')} ${statusBadge('illustrative', L('Illustrative model', 'نموذج توضيحي'))}</p>
+          <p class="sec-note">${L('A star schema: facts in the centre, the dimensions that describe them around the edge. Point at or focus a table to trace its relationships. The submitted Power BI model is larger: six facts, nine dimensions and one bridge table.', 'مخطط نجمي: الحقائق في الوسط، والأبعاد التي تصفها حولها. أشر إلى جدول أو ركّز عليه لتتبّع علاقاته. أما نموذج Power BI المُسلَّم فأكبر: ستة جداول حقائق وتسعة أبعاد وجدول جسري واحد.')} ${statusBadge('illustrative', L('Illustrative model', 'نموذج توضيحي'))}</p>
         </div>
         <div class="star panel-frame" data-reveal>
           <svg class="star-svg" viewBox="0 0 800 400" role="group" aria-label="${L('Illustrative star schema', 'مخطط نجمي توضيحي')}">

@@ -1,6 +1,6 @@
 import '../styles/overview.css';
 import type { Page } from '../lib/router';
-import { pageHeader, nextChapter, siteFooter, statusBadge } from '../components/shell';
+import { pageHeader, nextChapter, resourceLabel, siteFooter, statusBadge } from '../components/shell';
 import { wireTabs, wireDisclosures, revealOnScroll } from '../components/tabs';
 import { STAGES } from '../content/journey';
 import { RESOURCES, SITE } from '../content/site';
@@ -106,7 +106,7 @@ const page: Page & { cleanup: (() => void)[] } = {
             <ul>
               <li>${L('Microsoft’s separate data-warehouse sample: the team built its own model', 'نموذج مستودع البيانات المنفصل من Microsoft: بنى الفريق نموذجه الخاص')}</li>
               <li>${L('Personal fields the analysis does not need, such as logins, phone numbers and photos', 'الحقول الشخصية التي لا يحتاجها التحليل، مثل بيانات الدخول وأرقام الهواتف والصور')}</li>
-              <li>${L('Forecasting: the project describes what happened, it does not predict', 'التنبؤ: يصف المشروع ما حدث ولا يتنبأ')}</li>
+              <li>${L('Predictions: the Analytics Lab replays simple forecasting rules on past months and projects nothing beyond them', 'التوقعات المستقبلية: يعيد مختبر التحليلات تجربة قواعد تنبؤ بسيطة على أشهر ماضية، ولا يتوقع ما بعدها')}</li>
             </ul>
           </div>
         </div>
@@ -137,8 +137,8 @@ const page: Page & { cleanup: (() => void)[] } = {
           <p class="sec-note">${L('“Completed” means built and tested. Scope, cleaning rules and the semantic model still await formal team approval.', '“مكتمل” يعني أنه بُني واختُبر. أما النطاق وقواعد التنظيف والنموذج الدلالي فلا تزال بانتظار الاعتماد الرسمي من الفريق.')}</p>
         </div>
         <ul class="deliverables" data-reveal>
-          ${RESOURCES.map((d) => `<li><div><h3>${tr(d.label)}</h3><p>${tr(d.note)}</p></div>${statusBadge(d.status)}</li>`).join('')}
-          <li><div><h3>${L('This website', 'هذا الموقع')}</h3><p>${L('An interactive, bilingual showcase of the project. Its own analysis is labelled as website analysis.', 'عرض تفاعلي ثنائي اللغة للمشروع. ويُميَّز تحليله الخاص بوصفه تحليلًا من الموقع.')}</p></div>${statusBadge('progress')}</li>
+          ${RESOURCES.map((d) => `<li><div><h3>${resourceLabel(d)}</h3><p>${tr(d.note)}</p></div>${statusBadge(d.status)}</li>`).join('')}
+          <li><div><h3>${L('This website', 'هذا الموقع')}</h3><p>${L('An interactive, bilingual web application, separate from the Power BI report. Its own analysis is labelled as website analysis.', 'تطبيق ويب تفاعلي ثنائي اللغة، مستقل عن تقرير Power BI. ويُميَّز تحليله الخاص بوصفه تحليلًا من الموقع.')}</p></div>${statusBadge('progress')}</li>
         </ul>
       </section>
 
@@ -147,8 +147,8 @@ const page: Page & { cleanup: (() => void)[] } = {
         <ol class="pipeline" data-reveal aria-label="${L('Technical pipeline', 'المسار الفني')}">
           <li><b>SQL Server</b><span>${L('Operational source, read only; 16 tables exported to CSV', 'المصدر التشغيلي للقراءة فقط؛ 16 جدولًا مستخرجًا إلى CSV')}</span></li>
           <li><b>${L('Bronze · Silver · Gold', 'برونزي · فضي · ذهبي')}</b><span>${L('48 raw tables, 31 cleaned tables, 18 analytical views', '48 جدولًا خامًا، و31 جدولًا منظّفًا، و18 عرضًا تحليليًا')}</span></li>
-          <li><b>${L('Semantic model', 'النموذج الدلالي')}</b><span>${L('7 facts, 6 dimensions, 42 DAX measures', '7 حقائق، و6 أبعاد، و42 مقياس DAX')}</span></li>
-          <li><b>${L('Report', 'التقرير')}</b><span>${L('11 pages, 229 visuals, 22/22 KPIs reconciled', '11 صفحة، و229 عنصرًا مرئيًا، و22 من 22 مؤشرًا مطابقًا')}</span></li>
+          <li><b>${L('Semantic model', 'النموذج الدلالي')}</b><span>${L('6 facts, 9 dimensions, 1 bridge table, 71 DAX measures', '6 حقائق، و9 أبعاد، وجدول جسري واحد، و71 مقياس DAX')}</span></li>
+          <li><b>${L('Report', 'التقرير')}</b><span>${L('8 pages, 213 of 213 measure checks matched', '8 صفحات، وطابقت فحوص المقاييس الـ213 كلها')}</span></li>
         </ol>
         <p class="sec-note pipeline-note">${statusBadge('pending', L('Counts from project files; team approval pending', 'الأرقام من ملفات المشروع؛ الاعتماد بانتظار الفريق'))} <a class="text-link" href="#/engineering">${L('Read the engineering case study', 'اقرأ دراسة الحالة الهندسية')}</a></p>
       </section>

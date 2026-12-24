@@ -1,4 +1,4 @@
-/* ---------- hierarchy: the leader above five workstreams ---------- */
+/* ---------- hierarchy: the leader above the workstreams ---------- */
 .hierarchy { width: 100%; height: auto; overflow: visible; margin: 0 0 1rem; }
 .h-line { fill: none; stroke: rgb(var(--haze-rgb) / .45); stroke-width: 1; stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 2.2s var(--ease-io), stroke .3s; }
 .hierarchy.seen .h-line { stroke-dashoffset: 0; }

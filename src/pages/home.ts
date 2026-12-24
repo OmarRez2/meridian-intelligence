@@ -105,7 +105,7 @@ const lerpRig = (a: Rig, b: Rig, t: number): Rig => {
 };
 const smooth = (e0: number, e1: number, x: number) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
 
-/** Six stars for six members, in a gentle arc. */
+/** One star per member, in a gentle arc. */
 const AST: [number, number][] = [[60, 210], [150, 120], [250, 160], [330, 70], [420, 130], [470, 230]];
 
 const page: Page & { cleanup: (() => void)[] } = {
@@ -128,7 +128,7 @@ const page: Page & { cleanup: (() => void)[] } = {
             <span class="line" aria-hidden="true">${splitLetters('WWI Supply Chain')}</span>
             <span class="line line-2" aria-hidden="true">${splitLetters('Intelligence')}</span>
           </h1>
-          <p class="lede hero-lede">${L('Wide World Importers buys novelty goods from suppliers, holds them in one warehouse and sells them to 663 businesses. Six graduates reconciled 41 months of its records into one model. This site charts that work as a single sky, then reads it like an instrument.', 'تشتري Wide World Importers السلع الطريفة من الموردين، وتحتفظ بها في مستودع واحد، وتبيعها لـ 663 شركة. وحّد ستة خريجين 41 شهرًا من سجلاتها في نموذج واحد. ويرسم هذا الموقع ذلك العمل سماءً واحدة، ثم يقرؤها كما تُقرأ الآلة الفلكية.')}</p>
+          <p class="lede hero-lede">${L('Wide World Importers buys novelty goods from suppliers, holds them in one warehouse and sells them to 663 businesses. Our team reconciled 41 months of its records into one model. This site charts that work as a single sky, then reads it like an instrument.', 'تشتري Wide World Importers السلع الطريفة من الموردين، وتحتفظ بها في مستودع واحد، وتبيعها لـ 663 شركة. وحّد فريقنا 41 شهرًا من سجلاتها في نموذج واحد. ويرسم هذا الموقع ذلك العمل سماءً واحدة، ثم يقرؤها كما تُقرأ الآلة الفلكية.')}</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#/observatory" data-warp><span class="dial" aria-hidden="true"></span>${L('Open the Observatory', 'افتح المرصد')}</a>
             <a class="btn btn-ghost" href="#chapter-challenge" data-scroll>${L('Begin the story', 'ابدأ القصة')}</a>
@@ -174,7 +174,7 @@ const page: Page & { cleanup: (() => void)[] } = {
         <div class="ch-inner">
           <p class="ch-index num">${L('IV. Structure', 'رابعًا: البنية')}</p>
           <h2 class="h-section" id="h-structure">${L('Order at the top.', 'النظام في القمة.')}</h2>
-          <p class="lede">${L('Each layer is more ordered than the one beneath it. At the top the points lock into a lattice: seven fact tables and six dimensions with shared definitions, so a measure means the same thing on every page — and 22 of 22 KPIs give the same answer in SQL and in DAX.', 'كل طبقة أكثر انتظامًا مما تحتها. وفي القمة تستقر النقاط في شبكة: سبعة جداول حقائق وستة أبعاد بتعريفات مشتركة، فيحمل المقياس المعنى نفسه في كل صفحة — وتعطي 22 من 22 مؤشرًا الإجابة نفسها في SQL وDAX.')}</p>
+          <p class="lede">${L('Each layer is more ordered than the one beneath it. At the top the points lock into a lattice: the Power BI model, with six fact tables, nine dimensions and one bridge table that share their definitions. A measure means the same thing on every page, and all 213 measure checks matched the release baseline.', 'كل طبقة أكثر انتظامًا مما تحتها. وفي القمة تستقر النقاط في شبكة: نموذج Power BI بستة جداول حقائق وتسعة أبعاد وجدول جسري واحد، بتعريفات مشتركة. فيحمل المقياس المعنى نفسه في كل صفحة، وقد طابقت فحوص المقاييس الـ213 كلها النسخة المرجعية للإصدار.')}</p>
           <ol class="strata">
             <li><span class="num">1</span><b>${L('Source', 'المصدر')}</b></li>
             <li><span class="num">2</span><b>${L('Bronze', 'البرونزي')}</b></li>
@@ -239,11 +239,11 @@ const page: Page & { cleanup: (() => void)[] } = {
 
           <div class="team" aria-labelledby="h-team">
             <div class="team-copy">
-              <h2 class="h-section" id="h-team">${L('Six people, one instrument', 'ستة أشخاص، آلة واحدة')}</h2>
+              <h2 class="h-section" id="h-team">${L('One team, one instrument', 'فريق واحد، آلة واحدة')}</h2>
               <p class="lede">${L('Data engineering, data quality, warehouse design, Power BI, business analysis, and the integration that holds them together.', 'هندسة البيانات، وجودة البيانات، وتصميم المستودع، وPower BI، وتحليل الأعمال، والتكامل الذي يجمعها معًا.')}</p>
               <a class="text-link" href="#/team">${L('Meet the team', 'تعرّف على الفريق')}</a>
             </div>
-            <svg class="asterism" viewBox="0 0 520 300" role="img" aria-label="${L('The six team members drawn as an asterism of six stars', 'أعضاء الفريق الستة مرسومون كمجموعة من ست نجوم')}">
+            <svg class="asterism" viewBox="0 0 520 300" role="img" aria-label="${L('The team drawn as an asterism, one named star for each member', 'الفريق مرسوم كمجموعة نجمية، ولكل عضو نجمة تحمل اسمه')}">
               <g class="ast-lines" fill="none" style="stroke:var(--haze)" stroke-opacity=".45">
                 <path d="M${AST.map(([x, y]) => `${x} ${y}`).join(' L')}"/>
               </g>

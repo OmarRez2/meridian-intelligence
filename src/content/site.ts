@@ -5,10 +5,10 @@ import type { Bi } from '../data/types';
  *
  * Sources (read-only, in the original project):
  *  - roles, accountabilities, phase leads and RACI: 01_Project_Planning_and_Documentation/03_Team_Roles.docx
- *    (repeated on slide 18 of the final presentation)
+ *    (repeated in the final presentation)
  *  - documented contributions: README.md, PROJECT_STATUS.md and the candidate ETL README of the project
  *  - profile links: given by each member (the team leader's from his CV), never guessed
- * Anything not documented is shown as "awaiting confirmation", not invented. All six members consented to the
+ * Anything not documented is shown as "awaiting confirmation", not invented. Every member consented to the
  * public publication of their names (both spellings), portraits and profile links (recorded 2026-11-25).
  */
 
@@ -53,14 +53,15 @@ export const MEMBERS: Member[] = [
     first: S('Omar', 'عمر'),
     role: S('Analytics & Integration Lead', 'قائد التحليلات والتكامل'),
     summary: S(
-      'Led the project from the first proposal to the final model, keeping every workstream on one architecture, one schedule and one set of numbers. Hands-on across the whole stack, from data extraction and ETL integration to the Power BI semantic model.',
-      'قاد المشروع من المقترح الأول حتى النموذج النهائي، وأبقى مسارات العمل كلها على بنية واحدة وجدول واحد وأرقام واحدة. وعمل بيده على المراحل كلها، من استخراج البيانات وتكامل ETL إلى النموذج الدلالي في Power BI.',
+      'Led the project from the first proposal to the final model, keeping every workstream on one architecture, one schedule and one set of numbers. Hands-on from data extraction and Python cleaning to integrating the warehouse with the Power BI report.',
+      'قاد المشروع من المقترح الأول حتى النموذج النهائي، وأبقى مسارات العمل كلها على بنية واحدة وجدول واحد وأرقام واحدة. وعمل بيده من استخراج البيانات وتنظيفها بلغة Python إلى ربط المستودع بتقرير Power BI.',
     ),
     highlights: [
-      S('Built the Power BI semantic model: 7 fact and 6 dimension tables joined by 26 one-directional relationships.', 'بنى النموذج الدلالي في Power BI: سبعة جداول حقائق وستة جداول أبعاد تربطها 26 علاقة أحادية الاتجاه.'),
+      S('Integrated the SQL Server warehouse with the submitted Power BI report, supplied by Ahmed Saleh Abdelzaher, and brought the validation evidence together.', 'ربط مستودع SQL Server بتقرير Power BI المُسلَّم الذي قدّمه أحمد صالح عبد الظاهر، وجمع أدلة التحقق في موضع واحد.'),
       S('Ran the controlled ETL integration: 31 tables round-tripped, 18 Gold views and 12 source reconciliations.', 'نفّذ تكامل ETL المضبوط: 31 جدولًا مطابقًا ذهابًا وإيابًا، و18 عرضًا ذهبيًا، و12 مطابقة مع المصدر.'),
       S('Exported the 16 source tables with a full data dictionary, plus an independent cleaning pass kept as a cross-check.', 'استخرج جداول المصدر الستة عشر مع قاموس بيانات كامل، وأجرى تنظيفًا مستقلًا احتفظ به للمقارنة.'),
       S('Brought the proposal, schedule, risk register and repository structure together for the first submission.', 'جمع المقترح والجدول الزمني وسجل المخاطر وهيكل المستودع في التسليم الأول.'),
+      S('Designed and built this website, a separate application from the Power BI report.', 'صمّم هذا الموقع وبناه، وهو تطبيق مستقل عن تقرير Power BI.'),
     ],
     skills: [S('Technical leadership', 'القيادة الفنية'), S('SQL Server'), S('Python'), S('ETL'), S('Power BI'), S('Data modelling', 'نمذجة البيانات')],
     portrait: 'omar',
@@ -81,6 +82,7 @@ export const MEMBERS: Member[] = [
     highlights: [
       S('Built the medallion warehouse: 48 Bronze tables, 31 Silver tables and 18 Gold views.', 'بنى مستودعًا بطبقات متدرجة: 48 جدولًا برونزيًا، و31 جدولًا فضيًا، و18 عرضًا ذهبيًا.'),
       S('Wrote the 14 Python cleaning components that produce every Silver table.', 'كتب مكوّنات التنظيف الأربعة عشر بلغة Python التي تُنتج الجداول الفضية كلها.'),
+      S('Supplied the submitted Power BI report: eight pages and 71 DAX measures.', 'قدّم تقرير Power BI المُسلَّم: ثماني صفحات و71 مقياس DAX.'),
     ],
     skills: [S('Python'), S('pandas'), S('SQL Server'), S('ETL pipelines', 'مسارات ETL'), S('Medallion architecture', 'البنية متعددة الطبقات')],
     portrait: 'ahmed',
@@ -174,17 +176,21 @@ export const TECHNOLOGIES: { label: string; use: Bi }[] = [
   { label: 'SQL Server', use: { en: 'Source database, layered warehouse and the isolated test database', ar: 'قاعدة المصدر، والمستودع متعدد الطبقات، وقاعدة الاختبار المعزولة' } },
   { label: 'T-SQL', use: { en: '11 profiling scripts, warehouse DDL, Gold views and read-only checks', ar: '11 سكربتًا لتحليل البيانات، وتعريفات المستودع، والعروض الذهبية، والفحوص للقراءة فقط' } },
   { label: 'Python · pandas', use: { en: '14 cleaning components, the ETL loader and their regression tests', ar: '14 مكوّنًا للتنظيف، ومُحمِّل ETL، واختبارات الانحدار الخاصة بها' } },
-  { label: 'Power BI', use: { en: '14-table semantic model, 11 report pages, 229 visuals', ar: 'نموذج دلالي من 14 جدولًا، و11 صفحة تقرير، و229 عنصرًا مرئيًا' } },
-  { label: 'DAX', use: { en: '42 measures, reconciled 22/22 against SQL', ar: '42 مقياسًا، متطابقة 22 من 22 مع SQL' } },
+  { label: 'Power BI', use: { en: 'Eight-page report on a model with 6 fact tables, 9 dimensions and 1 bridge table', ar: 'تقرير من ثماني صفحات على نموذج يضم 6 جداول حقائق و9 أبعاد وجدولًا جسريًا واحدًا' } },
+  { label: 'DAX', use: { en: '71 measures; all 213 checks matched the release baseline', ar: '71 مقياسًا؛ طابقت الفحوص الـ213 كلها النسخة المرجعية للإصدار' } },
   { label: 'Power Query (M)', use: { en: 'Loading and shaping the model tables', ar: 'تحميل جداول النموذج وتشكيلها' } },
 ];
 
-/** Deliverables. `href: null` means the file exists in the project but is not published on this site. */
-export const RESOURCES: { label: Bi; kind: Bi; status: 'completed' | 'progress' | 'pending'; note: Bi }[] = [
-  { label: { en: 'Power BI report', ar: 'تقرير Power BI' }, kind: { en: 'Report', ar: 'تقرير' }, status: 'completed', note: { en: '9 pages plus 2 drill-through pages; static audit 0 errors. Slicer and drill-through click-through still to be tested.', ar: '9 صفحات وصفحتان للتعمق؛ التدقيق الثابت بلا أخطاء. اختبار التقطيع والتعمق بالنقر لم يكتمل بعد.' } },
-  { label: { en: 'System analysis and design', ar: 'تحليل النظام وتصميمه' }, kind: { en: 'Document', ar: 'مستند' }, status: 'completed', note: { en: 'Use cases, ERD, schema, DFD, sequence, activity and deployment views.', ar: 'حالات الاستخدام، ومخطط الكيانات والعلاقات، والمخطط، ومخطط تدفق البيانات، ومخططات التسلسل والنشاط والنشر.' } },
-  { label: { en: 'Test plan and results', ar: 'خطة الاختبار ونتائجه' }, kind: { en: 'Document', ar: 'مستند' }, status: 'completed', note: { en: 'Integrity, cleaning-regression and loader tests; KPI and visual-query reconciliation.', ar: 'اختبارات السلامة وانحدار التنظيف والمُحمِّل؛ ومطابقة المؤشرات واستعلامات العناصر المرئية.' } },
-  { label: { en: 'Final presentation and infographic', ar: 'العرض النهائي والإنفوجرافيك' }, kind: { en: 'Slides', ar: 'شرائح' }, status: 'completed', note: { en: '20-slide deck and a one-slide infographic, prepared for the discussion.', ar: 'عرض من 20 شريحة وإنفوجرافيك من شريحة واحدة، أُعدّا للمناقشة.' } },
-  { label: { en: 'Source repository', ar: 'مستودع الشيفرة' }, kind: { en: 'Code', ar: 'شيفرة' }, status: 'pending', note: { en: 'Upload to the official repository is still to be confirmed by the team.', ar: 'رفع الملفات إلى المستودع الرسمي بانتظار تأكيد الفريق.' } },
-  { label: { en: 'Team approval of scope and model', ar: 'اعتماد الفريق للنطاق والنموذج' }, kind: { en: 'Decision', ar: 'قرار' }, status: 'progress', note: { en: 'The 20-table scope, cleaning rules and semantic model await formal team approval.', ar: 'نطاق العشرين جدولًا، وقواعد التنظيف، والنموذج الدلالي بانتظار الاعتماد الرسمي من الفريق.' } },
+/** Omar's portfolio edition of the project (Power BI report, SQL, Python and documents). This website is a separate application. */
+export const PROJECT_REPO = 'https://github.com/OmarRez2/wide-world-importers-supply-chain-analytics';
+const file = (path: string) => `${PROJECT_REPO}/blob/main/${encodeURI(path)}`;
+
+/** Deliverables. `href` opens the published file on GitHub; an entry without one is a decision, not a file. */
+export const RESOURCES: { label: Bi; kind: Bi; status: 'completed' | 'progress' | 'pending'; note: Bi; href?: string }[] = [
+  { label: { en: 'Power BI report', ar: 'تقرير Power BI' }, kind: { en: 'Report', ar: 'تقرير' }, status: 'completed', href: file('08_Power_BI/README.md'), note: { en: 'Eight pages. All of them rendered in the recorded Power BI Desktop review; not every navigation button has a recorded test.', ar: 'ثماني صفحات، عُرضت كلها في المراجعة المسجَّلة داخل Power BI Desktop، ولم يُسجَّل اختبار لكل زر تنقل.' } },
+  { label: { en: 'System analysis and design', ar: 'تحليل النظام وتصميمه' }, kind: { en: 'Document', ar: 'مستند' }, status: 'completed', href: file('05_System_Analysis_and_Design/04_System_Analysis_and_Design.pdf'), note: { en: 'Use cases, ERD, schema, DFD, sequence, activity and deployment views.', ar: 'حالات الاستخدام، ومخطط الكيانات والعلاقات، والمخطط، ومخطط تدفق البيانات، ومخططات التسلسل والنشاط والنشر.' } },
+  { label: { en: 'Test plan and results', ar: 'خطة الاختبار ونتائجه' }, kind: { en: 'Document', ar: 'مستند' }, status: 'completed', href: file('07_Testing_and_Validation/TEST_PLAN_AND_RESULTS.md'), note: { en: 'Integrity, cleaning and loader tests, 213 measure checks and a separate comparison with the source files.', ar: 'اختبارات السلامة والتنظيف والمُحمِّل، و213 فحصًا للمقاييس، ومقارنة منفصلة مع ملفات المصدر.' } },
+  { label: { en: 'Final presentation and infographic', ar: 'العرض النهائي والإنفوجرافيك' }, kind: { en: 'Slides', ar: 'شرائح' }, status: 'completed', href: file('09_Final_Presentation_and_Reports/Infographic/WWI_Supply_Chain_Analytics_Infographic.png'), note: { en: '21-slide deck and a one-page infographic, prepared for the discussion.', ar: 'عرض من 21 شريحة وإنفوجرافيك من صفحة واحدة، أُعدّا للمناقشة.' } },
+  { label: { en: 'Source repository', ar: 'مستودع الشيفرة' }, kind: { en: 'Code', ar: 'شيفرة' }, status: 'completed', href: 'https://github.com/nhahub/NHA-5-272', note: { en: 'The official collaborative repository is public on GitHub.', ar: 'المستودع التعاوني الرسمي منشور على GitHub.' } },
+  { label: { en: 'Team approval of scope and model', ar: 'اعتماد الفريق للنطاق والنموذج' }, kind: { en: 'Decision', ar: 'قرار' }, status: 'progress', note: { en: 'Scope, cleaning rules and the semantic model await formal team approval.', ar: 'النطاق وقواعد التنظيف والنموذج الدلالي بانتظار الاعتماد الرسمي من الفريق.' } },
 ];

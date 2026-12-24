@@ -25,5 +25,5 @@ npm.cmd run preview   # http://127.0.0.1:4173/meridian-intelligence/
 ```
 
 ## Content permissions
-- **Team profiles:** all six members consented to the public publication of their names, portraits and profile links (recorded 2026-11-25).
+- **Team profiles:** every member consented to the public publication of their names, portraits and profile links (recorded 2026-11-25).
 - **Analytical findings:** they keep their *approval pending* and *not reviewed by the team* labels until the team formally approves them.
